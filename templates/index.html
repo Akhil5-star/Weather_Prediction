@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Weather Predict</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../static/assets/favicon.ico" />
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet" />
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Merriweather+Sans:400,700" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css?family=Merriweather:400,300,700" rel="stylesheet" />
+
+    <!-- Theme CSS -->
+    <link href="../static/css/styles.css" rel="stylesheet" />
+</head>
+
+<body id="page-top">
+
+<nav class="navbar navbar-light fixed-top py-3">
+    <div class="container">
+        <a class="navbar-brand text-white">WEATHER PREDICT</a>
+    </div>
+</nav>
+
+<header class="masthead">
+    <div class="container h-100">
+        <div class="row h-100 align-items-center justify-content-center text-center">
+            <div class="col-lg-6">
+
+                <form action="/predict" method="post" class="bg-light p-4 rounded">
+
+                    <div class="form-floating mb-3">
+                        <input class="form-control" type="number" step="any" name="precipitation" required>
+                        <label>Precipitation (mm)</label>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input class="form-control" type="number" step="any" name="temp_max" required>
+                        <label>Max Temperature (°C)</label>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input class="form-control" type="number" step="any" name="temp_min" required>
+                        <label>Min Temperature (°C)</label>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input class="form-control" type="number" step="any" name="wind" required>
+                        <label>Wind Speed (m/s)</label>
+                    </div>
+
+                    <button class="btn btn-primary btn-xl w-100" type="submit">
+                        Predict Weather
+                    </button>
+
+                </form>
+
+                {% if prediction %}
+                <h3 class="text-white mt-4">
+                    Predicted Weather: <b>{{ prediction }}</b>
+                </h3>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+</header>
+
+</body>
+</html>
